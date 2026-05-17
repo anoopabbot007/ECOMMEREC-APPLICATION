@@ -1,0 +1,354 @@
+{
+  "info": {
+    "name": "Ecommerce Microservices API",
+    "description": "Postman collection for testing the ecommerce backend microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Product Service",
+      "item": [
+        {
+          "name": "Add Product (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Role",
+                "value": "ADMIN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gaming Laptop\",\n  \"description\": \"High performance laptop with RTX 4080\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Products (User)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product Details (with price)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/1/details",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "1", "details"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Product (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "ADMIN"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Price Service",
+      "item": [
+        {
+          "name": "Add/Update Price Details (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Role",
+                "value": "ADMIN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 1999.99,\n  \"size\": \"16 inch\",\n  \"design\": \"Sleek metal black\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/prices/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prices", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Price Details by Product ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/prices/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prices", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Price Details (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Role",
+                "value": "ADMIN"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prices/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prices", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cart Service",
+      "item": [
+        {
+          "name": "Add Item to Cart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cart/add?userId=1&productId=1&productName=Gaming%20Laptop&quantity=2&price=1999.99",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", "add"],
+              "query": [
+                { "key": "userId", "value": "1" },
+                { "key": "productId", "value": "1" },
+                { "key": "productName", "value": "Gaming Laptop" },
+                { "key": "quantity", "value": "2" },
+                { "key": "price", "value": "1999.99" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "View Cart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cart?userId=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart"],
+              "query": [{ "key": "userId", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Item from Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cart/remove?userId=1&productId=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", "remove"],
+              "query": [
+                { "key": "userId", "value": "1" },
+                { "key": "productId", "value": "1" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cart/checkout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", "checkout"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notification Service",
+      "item": [
+        {
+          "name": "Send Test Notification (Direct)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": 999,\n  \"userId\": 1,\n  \"totalAmount\": 2999.99,\n  \"timestamp\": \"2026-04-13T18:30:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/notifications/order-placed",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications", "order-placed"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Full Flow Example",
+      "item": [
+        {
+          "name": "1. Admin: Add Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Role", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Smart Watch\",\n  \"description\": \"Fitness tracker with GPS\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Admin: Add Price Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Role", "value": "ADMIN" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 249.99,\n  \"size\": \"42mm\",\n  \"design\": \"Sport band\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/prices/2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prices", "2"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. User: Add to Cart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cart/add?userId=2&productId=2&productName=Smart%20Watch&quantity=1&price=249.99",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", "add"],
+              "query": [
+                { "key": "userId", "value": "2" },
+                { "key": "productId", "value": "2" },
+                { "key": "productName", "value": "Smart Watch" },
+                { "key": "quantity", "value": "1" },
+                { "key": "price", "value": "249.99" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4. User: Checkout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cart/checkout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", "checkout"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}

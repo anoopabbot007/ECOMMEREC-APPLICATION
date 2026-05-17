@@ -1,0 +1,22 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: cart-service
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://discovery-server:8761/eureka/
+  instance:
+    prefer-ip-address: false
+    hostname: cart-service
+
+notification:
+  service:
+    url: http://notification-service:8084
+
+logging:
+  level:
+    com.ecom.cart: DEBUG
